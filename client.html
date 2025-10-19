@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Client</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script>
+         function validateUsername() {
+            var NU = document.getElementById("NC").Value; 
+            if(!(NU<=A || NU>=Z && NU>=a || NU<= z) ) {
+                alert("Le Nom d'utilisateur est composé uniquement de lettres.");
+            } else {
+                alert("Nom d'utilisateur valide !");
+            }
+        }
+        function ajouterClient() {
+            var nom = document.getElementById("NC").value;
+            var adresse = document.getElementById("AD").value;
+            var tel = document.getElementById("tl").value;
+            var email = document.getElementById("ml").value;
+            if(nom.trim() === "" || adresse.trim() === "" || tel.trim() === "" || email.trim() === "") {
+                alert("Veuillez remplir tous les champs.");
+                return;
+            }
+            var table = document.getElementById("clientTable");
+            var newRow = table.insertRow(-1);
+            
+            var cellNom = newRow.insertCell(0);
+            var cellAdresse = newRow.insertCell(1);
+            var cellTel = newRow.insertCell(2);
+            var cellEmail = newRow.insertCell(3);
+
+            cellNom.innerText = nom;
+            cellAdresse.innerText = adresse;
+            cellTel.innerText = tel;
+            cellEmail.innerText = email;
+            document.getElementById("NC").value = "";
+            document.getElementById("AD").value = "";
+            document.getElementById("tl").value = "";
+            document.getElementById("ml").value = "";
+        }
+    </script>
+    <form action="" onsubmit="return validateUsername">
+        <fieldset>
+            <legend>Gestion des Client</legend>
+
+            <label for="NC">Nom du Client :</label>
+            <input type="text" name="Nom" id="NC">
+
+            <label for="AD">Adresse :</label>
+            <input type="text" name="Adresse" id="AD">
+
+            <label for="tl">Téléphone :</label>
+            <input type="number" name="Téléphone" id="tl">
+
+            <label for="ml">Email :</label>
+            <input type="email" name="Email" id="ml">
+            <input type="button" value="Ajouter" onclick="ajouterClient()">
+            <input type="reset" value="Modifier">
+            <input type="reset" value="Supprimer">
+            <table id="clientTable">
+                <tr>
+                    <td>Nom</td>
+                    <td>Adresse</td>
+                    <td>Téléphone</td>
+                    <td>Email</td>
+                </tr>
+            </table>
+        </fieldset>
+    </form>
+</body>
+</html>

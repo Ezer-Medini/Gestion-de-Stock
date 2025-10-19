@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="script.js"></script>
+    <title>Authentification</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script>
+        function validateUsername() {
+            var NU = document.getElementById("NU").Value; 
+            if(!(NU<=A || NU>=Z && NU>=a || NU<= z) ) {
+                alert("Le Nom d'utilisateur est composé uniquement de lettres.");
+            } else {
+                alert("Nom d'utilisateur valide !");
+            }
+        }
+    </script>
+    <form action="" onsubmit="return validateUsername()">
+        <fieldset>
+            <legend>Login</legend>
+
+            <p>
+                Nom d'utilisateur :
+                <input type="text" name="username" id="NU">
+                <i class='bx bx-user' style="position: absolute; top: 38px; right: 10px; font-size: 1.2em; color: #007bff;"></i>
+            </p>
+
+            <p>
+                <label for="pss">Mot de passe :</label>
+                <input type="password" name="password" id="pss">
+            </p>
+
+            <p>
+                <input type="submit" value="Login">
+            </p>
+
+            <div class="links">
+                <a href="forgote.html">Mot de passe oublié ?</a>
+                <a href="register.html">Créer un compte</a>
+            </div>
+        </fieldset>
+    </form>
+</body>
+</html>

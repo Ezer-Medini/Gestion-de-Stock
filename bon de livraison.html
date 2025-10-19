@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bon de Livraison</title>
+    <link rel="stylesheet" href="style.css">
+<body>
+    <script>
+        function validatenumfor() {
+            var NU = document.getElementById("NU").value; 
+            if(!(NU <= "A" || NU >= "Z" && NU >= "a" || NU <= "z")) {
+                alert("Le Nom d'utilisateur est composé uniquement de lettres.");
+            } else {
+                alert("Nom d'utilisateur valide !");
+            }
+            return false;
+        }
+        function ajouterArticle() {
+            var article = document.getElementById("article").value;
+            var quantite = document.getElementById("quantite").value;
+            if(article.trim() === "" || quantite.trim() === "") {
+                alert("Veuillez renseigner l'article et la quantité.");
+                return;
+            }
+            var table = document.getElementById("articleTable");
+            var newRow = table.insertRow(-1);
+            var cellArticle = newRow.insertCell(0);
+            var cellQuantite = newRow.insertCell(1);
+            
+            cellArticle.innerText = article;
+            cellQuantite.innerText = quantite;
+            document.getElementById("article").value = "";
+            document.getElementById("quantite").value = "";
+        }
+    </script>
+    <form action="" onsubmit="return validatenumfor()">
+        <fieldset>
+            <legend>Bons De Livraison</legend>
+
+            <label for="fact">Numéro Facture :</label>
+            <input type="text" id="fact" name="numero_facture">
+
+            <label for="date">Date :</label>
+            <input type="date" id="date" name="date_facture">
+
+            <label for="client">Client :</label>
+            <select id="client" name="client">
+                <option value="">-- Sélectionnez un client --</option>
+                <option value="HTT">HTT</option>
+                <option value="Male Sousse">Male Sousse</option>
+                <option value="Male Tunis">Male Tunis</option>
+                <option value="Male Sfax">Male Sfax</option>
+                <option value="Ms Sousse">Ms Sousse</option>
+            </select>
+
+            <h4>Ajouter un article :</h4>
+
+            <label for="article">Article :</label>
+            <input type="text" id="article" name="article">
+
+            <label for="quantite">Quantité :</label>
+            <input type="number" id="quantite" name="quantite">
+
+            <div class="center">
+                <input type="button" value="Ajouter" onclick="ajouterArticle()">
+                <input type="submit" value="Modifier">
+                <input type="submit" value="Supprimer">
+            </div>
+            <table id="articleTable">
+                <tr>
+                    <td>Article</td>
+                    <td>Quantité</td>
+                </tr>
+            </table>
+        </fieldset>
+    </form>
+</body>
+</html>

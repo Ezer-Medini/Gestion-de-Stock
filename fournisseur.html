@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Gestion des Fournisseurs</title>
+</head>
+<body>
+  <script>
+    function validatefor() {
+      var NF = document.getElementById("NF").value; 
+      if(!(NF <= "A" || NF >= "Z" && NF >= "a" || NF <= "z")) {
+        alert("Le Nom d'utilisateur est composé uniquement de lettres.");
+      } else {
+        alert("Nom d'utilisateur valide !");
+      }
+    }
+    var tl = document.getElementById("tl").value; 
+    if(!(tl <= 0 || tl >= 9)) {
+      alert("Le Nom d'utilisateur est composé uniquement de lettres.");
+    } else {
+      alert("Nom d'utilisateur valide !");
+    }
+    function ajouterFournisseur() {
+      var nom = document.getElementById("NF").value;
+      var adresse = document.getElementById("AD").value;
+      var tel = document.getElementById("tl").value;
+      var email = document.getElementById("ml").value;
+      if (nom.trim() === "" || adresse.trim() === "" || tel.trim() === "" || email.trim() === "") {
+        alert("Veuillez remplir tous les champs.");
+        return;
+      }
+      var table = document.getElementById("fournisseurTable");
+      var newRow = table.insertRow(-1);
+      
+      var Nom = newRow.insertCell(0);
+      var Adresse = newRow.insertCell(1);
+      var Tel = newRow.insertCell(2);
+      var Email = newRow.insertCell(3);
+      
+      Nom.innerText = nom;
+      Adresse.innerText = adresse;
+      Tel.innerText = tel;
+      Email.innerText = email;
+      document.getElementById("NF").value = "";
+      document.getElementById("AD").value = "";
+      document.getElementById("tl").value = "";
+      document.getElementById("ml").value = "";
+    }
+  </script>
+  <form action="">
+    <fieldset>
+      <legend>Gestion Des Fournisseurs</legend>
+      <p>
+        Nom De Fournisseur:
+        <input type="text" name="Nom" id="NF" class="pr">
+      </p>
+      <p>
+        Adresse:
+        <input type="text" name="Adresse" id="AD" class="pr">
+      </p>
+      <p>
+        Téléphone:
+        <input type="number" name="Télephone" id="tl" class="pr">
+      </p>
+      <p>
+        Email:
+        <input type="email" name="Email" id="ml" class="pr">
+      </p>
+      <p>
+        <button type="button" onclick="ajouterFournisseur()">Ajouter</button>
+        <input type="reset" value="Modifier">
+        <input type="reset" value="Supprimer">
+      </p>
+      <table id="fournisseurTable" border="1">
+        <tr>
+          <td><strong>Nom</strong></td>
+          <td><strong>Adresse</strong></td>
+          <td><strong>Téléphone</strong></td>
+          <td><strong>Email</strong></td>
+        </tr>
+      </table>
+    </fieldset>
+  </form>
+</body>
+</html>

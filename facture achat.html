@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="style.css">
+  <title>Facture Achat</title>
+</head>
+<body>
+<script>
+  let totalHT = 0;
+  const validateArticle = article =>
+  [...article].every(char =>
+    (char >= 'A' && char <= 'Z') ||
+    (char >= 'a' && char <= 'z') ||
+    char === ' '
+  );
+
+
+  function ajouterFacture() {
+    const article = document.getElementById("article").value.trim();
+    const quantite = parseInt(document.getElementById("quantite").value);
+    const pu = parseFloat(document.getElementById("pu").value);
+    if (!validateArticle(article)) {
+      alert("Le nom de l'article doit contenir uniquement des lettres.");
+      return;
+    }
+    if (isNaN(quantite) || quantite <= 0 || isNaN(pu) || pu <= 0) {
+      alert("Quantité et PU doivent être valides et supérieurs à 0.");
+      return;
+    }
+    const total = quantite * pu;
+    totalHT += total;
+    const table = document.getElementById("factureTable");
+    const row = table.insertRow(-1);
+    row.insertCell(0).innerText = article;
+    row.insertCell(1).innerText = quantite;
+    row.insertCell(2).innerText = pu.toFixed(2);
+    row.insertCell(3).innerText = total.toFixed(2);
+    document.getElementById("ht").value = totalHT.toFixed(2);
+    const tva = totalHT * 0.19;
+    document.getElementById("tva").value = tva.toFixed(2);
+    document.getElementById("ttc").value = (totalHT + tva).toFixed(2);
+    document.getElementById("article").value = "";
+    document.getElementById("quantite").value = "";
+    document.getElementById("pu").value = "";
+  }
+</script>
+
+<form id="factureForm">
+  <fieldset>
+    <legend>Facture Achat</legend>
+
+    <p>
+      Numéro Facture :
+      <input type="number" name="num_facture" id="fact" class="pr" />
+      Date :
+      <input type="date" name="date" id="Date" class="pr" /><br />
+      Fournisseur :
+      <select name="fournisseur" id="fournisseur">
+        <option value="">-- Sélectionner --</option>
+        <option value="HTT">Apple</option>
+        <option value="Male Sousse">OOredoo</option>
+        <option value="Male Tunis">samsung</option>
+        <option value="Male Sfax">MSI</option>
+        <option value="Ms Sousse">GIGABYTE</option>
+      </select>
+    </p>
+
+    <h3>Ajouter Article</h3>
+    <p>
+      Article :
+      <input type="text" name="article" id="article" class="pr" />
+      Quantité :
+      <input type="number" name="quantite" id="quantite" class="pr" />
+      PU :
+      <input type="number" name="pu" id="pu" class="pr" />
+    </p>
+
+    <center>
+      <input type="button" value="Ajouter à la facture" onclick="ajouterFacture()" />
+    </center>
+
+    <h3>Détails de la facture</h3>
+    <table id="factureTable">
+      <tr>
+        <th>Article</th>
+        <th>Quantité</th>
+        <th>PU</th>
+        <th>Total</th>
+      </tr>
+    </table>
+
+    <p>
+      Total HT :
+      <input type="number" name="total_ht" id="ht" class="pr" readonly />
+    </p>
+    <p>
+      TVA (19%) :
+      <input type="number" name="tva" id="tva" class="pr" readonly />
+    </p>
+    <p>
+      Total TTC :
+      <input type="number" name="ttc" id="ttc" class="pr" readonly />
+    </p>
+
+    <center>
+      <input type="submit" value="Ajouter" />
+      <input type="reset" value="Modifier" />
+      <input type="reset" value="Supprimer" />
+    </center>
+  </fieldset>
+</form>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Articles</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <form action="#" method="post">
+        <fieldset>
+            <legend>Gestion Des Articles</legend>
+
+            <p>
+                <label for="RF">Référence :</label>
+                <input type="text" name="Référence" id="RF" required>
+            </p>
+
+            <p>
+                <label for="DS">Désignation :</label>
+                <input type="text" name="Désignation" id="DS" required>
+            </p>
+
+            <p>
+                <label for="nb">Quantité :</label>
+                <input type="number" name="Quantitée" id="nb" min="0" required>
+            </p>
+
+            <p>
+                <label for="pr">Prix :</label>
+                <input type="number" name="Prix" id="pr" step="0.01" min="0" required>
+            </p>
+
+            <div class="btn-group">
+                <input type="button" value="Ajouter" onclick="ajouterArticle()">
+                <input type="reset" value="Modifier">
+                <input type="reset" value="Supprimer">
+            </div>
+            <table id="articlesTable">
+                <tr>
+                    <td>Référence</td>
+                    <td>Désignation</td>
+                    <td>Quantité</td>
+                    <td>Prix</td>
+                </tr>
+            </table>
+        </fieldset>
+    </form>
+
+    <script>
+        function ajouterArticle() {
+            var reference = document.getElementById("RF").value;
+            var designation = document.getElementById("DS").value;
+            var quantite = document.getElementById("nb").value;
+            var prix = document.getElementById("pr").value;
+            if(reference.trim() === "" || designation.trim() === "" || quantite.trim() === "" || prix.trim() === "") {
+                alert("Veuillez remplir tous les champs.");
+                return;
+            }
+            
+            var table = document.getElementById("articlesTable");
+            var newRow = table.insertRow(-1);
+            var cellRef = newRow.insertCell(0);
+            var cellDes = newRow.insertCell(1);
+            var cellQuant = newRow.insertCell(2);
+            var cellPrix = newRow.insertCell(3);
+            cellRef.innerText = reference;
+            cellDes.innerText = designation;
+            cellQuant.innerText = quantite;
+            cellPrix.innerText = prix;
+            document.getElementById("RF").value = "";
+            document.getElementById("DS").value = "";
+            document.getElementById("nb").value = "";
+            document.getElementById("pr").value = "";
+        }
+    </script>
+</body>
+</html>

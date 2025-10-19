@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultation De Vente</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <form action="">
+        <fieldset>
+            <legend>Consultation De Vente</legend>
+
+            <label for="client">Client :</label>
+            <select id="client" name="client">
+                <option value="">-- Sélectionner --</option>
+                <option value="HTT">HTT</option>
+                <option value="Male Sousse">Male Sousse</option>
+                <option value="Male Tunis">Male Tunis</option>
+                <option value="Male Sfax">Male Sfax</option>
+                <option value="Ms Sousse">Ms Sousse</option>
+            </select>
+            <input type="button" value="Rechercher" onclick="ajouterResultats()">
+
+            <h3>Factures Client</h3>
+            <table id="facturesTable">
+                <tr>
+                    <th>Numéro Facture</th>
+                    <th>Date</th>
+                    <th>Total TTC</th>
+                    <th>Détail</th>
+                </tr>
+               
+            </table>
+
+            <h3>Bons de Livraison</h3>
+            <table id="bonsTable">
+                <tr>
+                    <th>Numéro Bon</th>
+                    <th>Date</td>
+                    <th>Total TTC</th>
+                    <th>Détail</th>
+                </tr>
+               
+            </table>
+
+        </fieldset>
+    </form>
+
+    <script>
+        var factureCounter = 1;
+        var bonCounter = 1;
+        function getFormattedDate() {
+            var today = new Date();
+            var dd = String(today.getDate()).padStart(2, '0');
+            var mm = String(today.getMonth() + 1).padStart(2, '0'); 
+            var yyyy = today.getFullYear();
+            return dd + '/' + mm + '/' + yyyy;
+        }
+        function ajouterResultats() {
+            var selectClient = document.getElementById("client");
+            var client = selectClient.value || "Non spécifié";
+            var factureNumero = "F-" + factureCounter++;
+            var dateFacture = getFormattedDate();
+            var totalTTCFacture = "1000"; 
+            var detailFacture = "Voir";
+            var facturesTable = document.getElementById("facturesTable");
+            var newRow = facturesTable.insertRow(-1);
+            newRow.insertCell(0).innerText = factureNumero;
+            newRow.insertCell(1).innerText = dateFacture;
+            newRow.insertCell(2).innerText = totalTTCFacture;
+            newRow.insertCell(3).innerText = detailFacture;
+            var bonNumero = "BL-" + bonCounter++;
+            var dateBon = getFormattedDate();
+            var totalTTCBon = "500"; 
+            var detailBon = "Voir";
+            var bonsTable = document.getElementById("bonsTable");
+            var newRow2 = bonsTable.insertRow(-1);
+            newRow2.insertCell(0).innerText = bonNumero;
+            newRow2.insertCell(1).innerText = dateBon;
+            newRow2.insertCell(2).innerText = totalTTCBon;
+            newRow2.insertCell(3).innerText = detailBon;
+        }
+    </script>
+</body>
+</html>

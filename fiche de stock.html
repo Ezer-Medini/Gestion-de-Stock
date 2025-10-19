@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Fiche De Stock</title>
+</head>
+<body>
+
+  <form action="">
+    <fieldset>
+      <legend>Fiche de stock</legend>
+
+      <p>
+        <label for="article">Choisir un article :</label>
+        <select name="article" id="article">
+          <option value="Apple">Apple</option>
+          <option value="Pc Gamer">Pc Gamer</option>
+          <option value="Composant de bureau">Composant de bureau</option>
+          <option value="Imprimante">Imprimante</option>
+          <option value="Full Setup">Full Setup</option>
+        </select>
+      </p>
+      <p>
+        <label for="sa">Stock actuel :</label>
+        <input type="text" name="sa" id="sa">
+      </p>
+      <p>
+        <table id="stockTable">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Quantité</th>
+              <th>Référence Facture</th>
+              <th>Client/Fournisseur</th>
+            </tr>
+          </thead>
+          <tbody>
+          </tbody>
+        </table>
+      </p>
+
+      <div class="center">
+        <input type="button" value="Modifier" onclick="mettreAJourStock()">
+        <input type="button" value="Ajouter" onclick="AjoutStock()">
+        <input type="reset" value="supprimer" >
+      </div>
+
+    </fieldset>
+  </form>
+
+  <script>
+    function getFormattedDate() {
+      var today = new Date();
+      var dd = String(today.getDate()).padStart(2, '0');
+      var mm = String(today.getMonth() + 1).padStart(2, '0'); 
+      var yyyy = today.getFullYear();
+      return dd + '/' + mm + '/' + yyyy;
+    }
+    function mettreAJourStock() {
+      var selectArticle = document.getElementById("article");
+      var article = selectArticle.options[selectArticle.selectedIndex].text;
+      var stockActuel = document.getElementById("sa").value;
+      var date = getFormattedDate();
+      var typeOperation = "Mise à jour";
+      var quantite = stockActuel;
+      var refFacture = "N/A";
+      var clientFournisseur = "N/A";
+      var tableBody = document.getElementById("stockTable").getElementsByTagName("tbody")[0];
+      var newRow = tableBody.insertRow();
+      var Date = newRow.insertCell(0);
+      var Type = newRow.insertCell(1);
+      var Quantite = newRow.insertCell(2);
+      var Ref = newRow.insertCell(3);
+      var Client = newRow.insertCell(4);
+      Date.innerText = date;
+      Type.innerText = typeOperation;
+      Quantite.innerText = quantite;
+      Ref.innerText = refFacture;
+      Client.innerText = clientFournisseur;
+    }
+    function AjoutStock() {
+      var selectArticle = document.getElementById("article");
+      var article = selectArticle.options[selectArticle.selectedIndex].text;
+      var stockActuel = document.getElementById("sa").value;
+      var date = getFormattedDate();
+      var typeOperation = "Nouveau";
+      var quantite = stockActuel;
+      var refFacture = "N/A";
+      var clientFournisseur = "N/A";
+      var tableBody = document.getElementById("stockTable").getElementsByTagName("tbody")[0];
+      var newRow = tableBody.insertRow();
+      var Date = newRow.insertCell(0);
+      var Type = newRow.insertCell(1);
+      var Quantite = newRow.insertCell(2);
+      var Ref = newRow.insertCell(3);
+      var Client = newRow.insertCell(4);
+      Date.innerText = date;
+      Type.innerText = typeOperation;
+      Quantite.innerText = quantite;
+      Ref.innerText = refFacture;
+      Client.innerText = clientFournisseur;
+    }
+  </script>
+
+</body>
+</html>
